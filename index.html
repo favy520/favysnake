@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070512" />
+    <meta name="description" content="A focused, responsive Snake game built with plain HTML, CSS, and JavaScript." />
+    <title>Snake — Keep moving</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-console" aria-labelledby="game-title">
+        <header class="topbar">
+          <div class="brand-lockup" aria-label="Snake game">
+            <span class="snake-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-name">SNAKE</span>
+          </div>
+          <p class="topbar-note">A tiny focus break</p>
+        </header>
+
+        <div class="game-layout">
+          <div class="play-column">
+            <div class="intro-row">
+              <div>
+                <p class="eyebrow">Classic arcade / 01</p>
+                <h1 id="game-title">Keep moving.</h1>
+              </div>
+              <div class="live-indicator" aria-live="polite">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="status-label">Ready</span>
+              </div>
+            </div>
+
+            <div class="board-frame">
+              <canvas id="game-board" width="480" height="480" aria-label="Snake game board" tabindex="0"></canvas>
+              <div class="board-corner board-corner--tl" aria-hidden="true"></div>
+              <div class="board-corner board-corner--br" aria-hidden="true"></div>
+            </div>
+            <p class="board-hint"><span>Arrow keys</span> / <span>WASD</span> to steer <b>·</b> <span>Space</span> to pause</p>
+          </div>
+
+          <aside class="control-column" aria-label="Game controls and score">
+            <div class="score-grid">
+              <div class="score-card score-card--primary">
+                <span class="score-label">Score</span>
+                <strong id="score-value">000</strong>
+              </div>
+              <div class="score-card">
+                <span class="score-label">Best run</span>
+                <strong id="high-score-value">000</strong>
+              </div>
+            </div>
+
+            <div class="mission-card">
+              <div class="mission-icon" aria-hidden="true">+</div>
+              <div>
+                <p class="score-label">Mission</p>
+                <p>Collect the neon core.<br />There are no walls.</p>
+              </div>
+            </div>
+
+            <div class="mode-selector" aria-label="Difficulty mode">
+              <div class="mode-heading">
+                <span class="score-label">Mode</span>
+                <span class="mode-note">Speed profile</span>
+              </div>
+              <div class="mode-buttons" role="group" aria-label="Choose difficulty">
+                <button class="mode-button" data-mode="easy" type="button">Easy</button>
+                <button class="mode-button is-active" data-mode="normal" type="button">Normal</button>
+                <button class="mode-button" data-mode="hard" type="button">Hard</button>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="pause-button" class="button button--primary" type="button">
+                <span class="button-icon" aria-hidden="true">Ⅱ</span>
+                <span>Pause game</span>
+              </button>
+              <button id="restart-button" class="button button--ghost" type="button">
+                <span class="button-icon" aria-hidden="true">↻</span>
+                <span>Restart run</span>
+              </button>
+            </div>
+
+            <div class="touch-controls" aria-label="Touch controls">
+              <button class="direction-button direction-button--up" data-direction="up" type="button" aria-label="Move up">↑</button>
+              <button class="direction-button direction-button--left" data-direction="left" type="button" aria-label="Move left">←</button>
+              <button class="direction-button direction-button--down" data-direction="down" type="button" aria-label="Move down">↓</button>
+              <button class="direction-button direction-button--right" data-direction="right" type="button" aria-label="Move right">→</button>
+            </div>
+
+            <p class="tip"><span class="tip-marker">TIP</span> The longer you run, the faster it gets.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="game-over-modal" class="modal-backdrop" hidden>
+      <section class="game-over-card" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <span class="modal-kicker">Run complete</span>
+        <h2 id="game-over-title">Nice try.</h2>
+        <p id="game-over-copy">You made it through the grid.</p>
+        <div class="modal-score"><span>Final score</span><strong id="final-score">000</strong></div>
+        <button id="replay-button" class="button button--primary" type="button">Play again <span aria-hidden="true">↗</span></button>
+      </section>
+    </div>
+
+    <noscript><p class="no-script">This game needs JavaScript enabled to play.</p></noscript>
+    <script src="script.js"></script>
+  </body>
+</html>
