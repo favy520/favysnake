@@ -14,7 +14,4 @@ function startGame() {
 
 if (startButton) {
   startButton.addEventListener('click', startGame);
-}if (!hasStarted) {
-  isPaused = true;
-  if (startOverlay) startOverlay.hidden = false;
 }
